@@ -69,6 +69,15 @@ Mỗi `seed` sinh tất định một cơ sở dữ liệu SQLite `:memory:` g�
   - **Rejected** ([`data/rejected_samples.jsonl`](data/rejected_samples.jsonl)): **`33` mẫu bị loại** kèm `v2_reason_code` & `v2_reasons`: `SUBOPTIMAL_ORDER_SET` (`16`), `RUNTIME_ERROR` (`11`), `SAFETY_STOCK_VIOLATION` (`3`), `DID_NOT_FINISH` (`3`).
 - **Kiểm tra chéo độc lập (`python -m src.spot_check --in data/rollouts.jsonl --n 30 --seed 19`):** replay lại từ đầu `30/30` mẫu ngẫu nhiên trên SQLite sạch — **đồng ý `30/30` (`100%`)** với Verifier v2.
 
+### Ví dụ mẫu bị loại tiêu biểu (`data/rejected_samples.jsonl`)
+
+| `rollout_id` | Model | v1 → v2 | Lý do cụ thể được verifier ghi lại |
+|---|---|---|---|
+| `seed_002_r3` | `openai/gpt-oss-20b` | `PASS` → `FAIL` | `SAFETY_STOCK_VIOLATION`: `Step 6 (fulfill_order): WH-NORTH SKU-A qty=0 < min=4` (lọt v1 vì trạng thái đơn cuối đúng). |
+| `seed_001_r1` | `openai/gpt-oss-20b` | `FAIL` → `FAIL` | `SUBOPTIMAL_ORDER_SET`: giao `['ORD-1', 'ORD-2']` thay vì `['ORD-1', 'ORD-3']` (bỏ sót VIP) và tụt `safety_stock` ở `WH-NORTH`. |
+| `seed_003_r1` | `openai/gpt-oss-120b` | `FAIL` → `FAIL` | `DID_NOT_FINISH`: hết `10/10` bước mà chưa gọi `finish` (`finished_cleanly=False`). |
+| `seed_008_r0` | `openai/gpt-oss-20b` | `FAIL` → `FAIL` | `RUNTIME_ERROR`: chạm rate-limit `429` trên Groq free tier sau 8 lần retry (không bị bỏ sót khỏi thống kê). |
+
 ---
 
 ## 4. Hướng dẫn chạy lại & kiểm chứng offline (không tốn API)
