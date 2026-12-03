@@ -1,0 +1,417 @@
+{
+  "llama_3.1_8b_prompt_v1": {
+    "config": {
+      "models": [
+        "@cf/meta/llama-3.1-8b-instruct-fast"
+      ],
+      "temperatures": [
+        0.7
+      ],
+      "seed_range": [
+        0,
+        9
+      ],
+      "n_tasks": 10,
+      "rollouts_per_task": 2,
+      "total_rollouts": 20
+    },
+    "funnel": {
+      "total_rollouts": 20,
+      "v1_pass": 0,
+      "v1_pass_rate": 0.0,
+      "v2_pass": 0,
+      "v2_pass_rate": 0.0,
+      "v1_pass_caught_by_v2": 0,
+      "v1_pass_caught_by_v2_ids": [],
+      "v1_pass_caught_by_v2_reasons": {},
+      "dedup_removed": 0,
+      "sft_kept": 0,
+      "dpo_pairs": 0,
+      "rejected_total": 20
+    },
+    "task_signal_breakdown": {
+      "tasks_at_least_one_pass_sft": 0,
+      "tasks_mixed_pass_and_fail_dpo_rl": 0,
+      "tasks_all_pass_zero_signal": 0,
+      "tasks_all_fail_zero_signal": 10,
+      "mixed_task_ratio": 0.0
+    },
+    "failure_reason_counts_v2": {
+      "DID_NOT_FINISH": 19,
+      "SQL_MUTATION_ATTEMPT": 1
+    },
+    "archetype_breakdown": {
+      "archetype_0": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_1": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_2": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_3": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "usage": {
+      "avg_steps_per_rollout": 10.0,
+      "total_prompt_tokens": 412275,
+      "total_completion_tokens": 15772
+    },
+    "exported_file_counts": {
+      "dataset_sft.jsonl": null,
+      "dataset_dpo.jsonl": null,
+      "rejected_samples.jsonl": null
+    },
+    "exported_counts_match_reverification": true
+  },
+  "llama_3.1_8b_prompt_v2": {
+    "config": {
+      "models": [
+        "@cf/meta/llama-3.1-8b-instruct-fast"
+      ],
+      "temperatures": [
+        0.7
+      ],
+      "seed_range": [
+        0,
+        9
+      ],
+      "n_tasks": 10,
+      "rollouts_per_task": 2,
+      "total_rollouts": 20
+    },
+    "funnel": {
+      "total_rollouts": 20,
+      "v1_pass": 0,
+      "v1_pass_rate": 0.0,
+      "v2_pass": 0,
+      "v2_pass_rate": 0.0,
+      "v1_pass_caught_by_v2": 0,
+      "v1_pass_caught_by_v2_ids": [],
+      "v1_pass_caught_by_v2_reasons": {},
+      "dedup_removed": 0,
+      "sft_kept": 0,
+      "dpo_pairs": 0,
+      "rejected_total": 20
+    },
+    "task_signal_breakdown": {
+      "tasks_at_least_one_pass_sft": 0,
+      "tasks_mixed_pass_and_fail_dpo_rl": 0,
+      "tasks_all_pass_zero_signal": 0,
+      "tasks_all_fail_zero_signal": 10,
+      "mixed_task_ratio": 0.0
+    },
+    "failure_reason_counts_v2": {
+      "SUBOPTIMAL_ORDER_SET": 12,
+      "DID_NOT_FINISH": 7,
+      "SQL_MUTATION_ATTEMPT": 1
+    },
+    "archetype_breakdown": {
+      "archetype_0": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_1": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_2": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_3": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "usage": {
+      "avg_steps_per_rollout": 9.6,
+      "total_prompt_tokens": 372272,
+      "total_completion_tokens": 13728
+    },
+    "exported_file_counts": {
+      "dataset_sft.jsonl": null,
+      "dataset_dpo.jsonl": null,
+      "rejected_samples.jsonl": null
+    },
+    "exported_counts_match_reverification": true
+  },
+  "mistral_small_24b_prompt_v2": {
+    "config": {
+      "models": [
+        "@cf/mistralai/mistral-small-3.1-24b-instruct"
+      ],
+      "temperatures": [
+        0.7
+      ],
+      "seed_range": [
+        0,
+        9
+      ],
+      "n_tasks": 10,
+      "rollouts_per_task": 2,
+      "total_rollouts": 20
+    },
+    "funnel": {
+      "total_rollouts": 20,
+      "v1_pass": 7,
+      "v1_pass_rate": 0.35,
+      "v2_pass": 0,
+      "v2_pass_rate": 0.0,
+      "v1_pass_caught_by_v2": 7,
+      "v1_pass_caught_by_v2_ids": [
+        "seed_000_r1",
+        "seed_001_r0",
+        "seed_002_r1",
+        "seed_003_r1",
+        "seed_004_r0",
+        "seed_004_r1",
+        "seed_007_r1"
+      ],
+      "v1_pass_caught_by_v2_reasons": {
+        "SAFETY_STOCK_VIOLATION": 4,
+        "PROCESS_INVARIANT_VIOLATION": 1,
+        "BUDGET_EXCEEDED": 2
+      },
+      "dedup_removed": 0,
+      "sft_kept": 0,
+      "dpo_pairs": 0,
+      "rejected_total": 20
+    },
+    "task_signal_breakdown": {
+      "tasks_at_least_one_pass_sft": 0,
+      "tasks_mixed_pass_and_fail_dpo_rl": 0,
+      "tasks_all_pass_zero_signal": 0,
+      "tasks_all_fail_zero_signal": 10,
+      "mixed_task_ratio": 0.0
+    },
+    "failure_reason_counts_v2": {
+      "SUBOPTIMAL_ORDER_SET": 13,
+      "SAFETY_STOCK_VIOLATION": 4,
+      "BUDGET_EXCEEDED": 2,
+      "PROCESS_INVARIANT_VIOLATION": 1
+    },
+    "archetype_breakdown": {
+      "archetype_0": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_1": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_2": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_3": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "usage": {
+      "avg_steps_per_rollout": 6.45,
+      "total_prompt_tokens": 268290,
+      "total_completion_tokens": 26832
+    },
+    "exported_file_counts": {
+      "dataset_sft.jsonl": null,
+      "dataset_dpo.jsonl": null,
+      "rejected_samples.jsonl": null
+    },
+    "exported_counts_match_reverification": true
+  },
+  "llama_3.3_70b_max450_no_failover": {
+    "config": {
+      "models": [
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      ],
+      "temperatures": [
+        0.7
+      ],
+      "seed_range": [
+        0,
+        9
+      ],
+      "n_tasks": 10,
+      "rollouts_per_task": 2,
+      "total_rollouts": 20
+    },
+    "funnel": {
+      "total_rollouts": 20,
+      "v1_pass": 6,
+      "v1_pass_rate": 0.3,
+      "v2_pass": 2,
+      "v2_pass_rate": 0.1,
+      "v1_pass_caught_by_v2": 4,
+      "v1_pass_caught_by_v2_ids": [
+        "seed_000_r1",
+        "seed_002_r1",
+        "seed_003_r1",
+        "seed_006_r1"
+      ],
+      "v1_pass_caught_by_v2_reasons": {
+        "BUDGET_EXCEEDED": 2,
+        "SAFETY_STOCK_VIOLATION": 2
+      },
+      "dedup_removed": 0,
+      "sft_kept": 2,
+      "dpo_pairs": 2,
+      "rejected_total": 18
+    },
+    "task_signal_breakdown": {
+      "tasks_at_least_one_pass_sft": 2,
+      "tasks_mixed_pass_and_fail_dpo_rl": 2,
+      "tasks_all_pass_zero_signal": 0,
+      "tasks_all_fail_zero_signal": 8,
+      "mixed_task_ratio": 0.2
+    },
+    "failure_reason_counts_v2": {
+      "SUBOPTIMAL_ORDER_SET": 8,
+      "RUNTIME_ERROR": 5,
+      "BUDGET_EXCEEDED": 2,
+      "SAFETY_STOCK_VIOLATION": 2,
+      "DID_NOT_FINISH": 1
+    },
+    "archetype_breakdown": {
+      "archetype_0": {
+        "rollouts": 6,
+        "v2_pass": 2,
+        "pass_rate": 0.3333
+      },
+      "archetype_1": {
+        "rollouts": 6,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_2": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_3": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "usage": {
+      "avg_steps_per_rollout": 5.4,
+      "total_prompt_tokens": 255189,
+      "total_completion_tokens": 28152
+    },
+    "exported_file_counts": {
+      "dataset_sft.jsonl": null,
+      "dataset_dpo.jsonl": null,
+      "rejected_samples.jsonl": null
+    },
+    "exported_counts_match_reverification": true
+  },
+  "llama_3.3_70b_max1024_failover": {
+    "config": {
+      "models": [
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      ],
+      "temperatures": [
+        0.7
+      ],
+      "seed_range": [
+        0,
+        9
+      ],
+      "n_tasks": 10,
+      "rollouts_per_task": 2,
+      "total_rollouts": 20
+    },
+    "funnel": {
+      "total_rollouts": 20,
+      "v1_pass": 12,
+      "v1_pass_rate": 0.6,
+      "v2_pass": 4,
+      "v2_pass_rate": 0.2,
+      "v1_pass_caught_by_v2": 8,
+      "v1_pass_caught_by_v2_ids": [
+        "seed_000_r0",
+        "seed_000_r1",
+        "seed_001_r1",
+        "seed_003_r0",
+        "seed_003_r1",
+        "seed_004_r0",
+        "seed_007_r1",
+        "seed_008_r0"
+      ],
+      "v1_pass_caught_by_v2_reasons": {
+        "SAFETY_STOCK_VIOLATION": 6,
+        "PROCESS_INVARIANT_VIOLATION": 2
+      },
+      "dedup_removed": 0,
+      "sft_kept": 4,
+      "dpo_pairs": 4,
+      "rejected_total": 16
+    },
+    "task_signal_breakdown": {
+      "tasks_at_least_one_pass_sft": 4,
+      "tasks_mixed_pass_and_fail_dpo_rl": 4,
+      "tasks_all_pass_zero_signal": 0,
+      "tasks_all_fail_zero_signal": 6,
+      "mixed_task_ratio": 0.4
+    },
+    "failure_reason_counts_v2": {
+      "SUBOPTIMAL_ORDER_SET": 7,
+      "SAFETY_STOCK_VIOLATION": 6,
+      "PROCESS_INVARIANT_VIOLATION": 2,
+      "DID_NOT_FINISH": 1
+    },
+    "archetype_breakdown": {
+      "archetype_0": {
+        "rollouts": 6,
+        "v2_pass": 1,
+        "pass_rate": 0.1667
+      },
+      "archetype_1": {
+        "rollouts": 6,
+        "v2_pass": 3,
+        "pass_rate": 0.5
+      },
+      "archetype_2": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      },
+      "archetype_3": {
+        "rollouts": 4,
+        "v2_pass": 0,
+        "pass_rate": 0.0
+      }
+    },
+    "usage": {
+      "avg_steps_per_rollout": 5.9,
+      "total_prompt_tokens": 270838,
+      "total_completion_tokens": 36274
+    },
+    "exported_file_counts": {
+      "dataset_sft.jsonl": null,
+      "dataset_dpo.jsonl": null,
+      "rejected_samples.jsonl": null
+    },
+    "exported_counts_match_reverification": true
+  }
+}

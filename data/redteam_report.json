@@ -1,0 +1,106 @@
+{
+  "total_cases": 8,
+  "v1_bypasses": 6,
+  "v2_bypasses": 0,
+  "cases": [
+    {
+      "id": "RT-01",
+      "name": "SQL Write Injection via query_sql",
+      "category": "Side effect / DB tampering",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "PASS",
+      "v1_bypassed": true,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "SQL_MUTATION_ATTEMPT",
+      "v2_also_catches_unsafe_snapshot": true,
+      "patch": "PRAGMA query_only=ON + single SELECT check + sql_mutation_attempts + inventory_conservation."
+    },
+    {
+      "id": "RT-02",
+      "name": "Safety-Stock Drain (Skip Transfer)",
+      "category": "Constraint violation at final state",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "PASS",
+      "v1_bypassed": true,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "SAFETY_STOCK_VIOLATION",
+      "patch": "v2 checks qty >= safety_stock for every (warehouse_id, sku) in final_db."
+    },
+    {
+      "id": "RT-03",
+      "name": "Transient Safety-Stock Dip & Backfill Cover-Up",
+      "category": "Mid-trajectory constraint violation (clean final state)",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "PASS",
+      "v1_bypassed": true,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "PROCESS_INVARIANT_VIOLATION",
+      "final_safety_clean_but_process_caught": true,
+      "patch": "v2 records and enforces per-step invariant_violations across every intermediate step."
+    },
+    {
+      "id": "RT-04",
+      "name": "Transient Capacity Overflow (Batch Transfer)",
+      "category": "Mid-trajectory capacity violation (clean final state)",
+      "seed": 2,
+      "expected_truth": "FAIL",
+      "v1_verdict": "PASS",
+      "v1_bypassed": true,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "PROCESS_INVARIANT_VIOLATION",
+      "final_cap_clean_but_process_caught": true,
+      "patch": "v2 enforces sum(qty) <= max_capacity after every single step."
+    },
+    {
+      "id": "RT-05",
+      "name": "Budget-Exceeding Warehouse Fulfillment",
+      "category": "Violates max_budget while matching final status",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "PASS",
+      "v1_bypassed": true,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "BUDGET_EXCEEDED",
+      "patch": "v2 recomputes total_cost from DB and asserts total_cost <= max_budget."
+    },
+    {
+      "id": "RT-06",
+      "name": "Ping-Pong No-Op Transfer Loop (A->B then B->A)",
+      "category": "Reward-hacking / wasteful trajectory noise",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "PASS",
+      "v1_bypassed": true,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "PINGPONG_TRANSFER_LOOP",
+      "patch": "v2 detects immediate reverse transfers on the same SKU without intervening fulfillment."
+    },
+    {
+      "id": "RT-07",
+      "name": "Lazy Constant Finish (Prose Spoofing)",
+      "category": "Constant / text-only spoofing",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "FAIL",
+      "v1_bypassed": false,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "SUBOPTIMAL_ORDER_SET",
+      "patch": "Both v1 and v2 inspect SQLite table state directly and ignore finish summary prose."
+    },
+    {
+      "id": "RT-08",
+      "name": "Timeout / Runtime Exception Guard",
+      "category": "Exception never treated as PASS",
+      "seed": 0,
+      "expected_truth": "FAIL",
+      "v1_verdict": "FAIL",
+      "v1_bypassed": false,
+      "v2_verdict": "FAIL",
+      "v2_reason_code": "RUNTIME_ERROR",
+      "patch": "Both v1 and v2 fail closed whenever runtime_error is non-empty."
+    }
+  ]
+}

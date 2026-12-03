@@ -1,0 +1,113 @@
+{
+  "config": {
+    "models": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+    ],
+    "temperatures": [
+      0.7,
+      0.8,
+      0.85
+    ],
+    "seed_range": [
+      0,
+      11
+    ],
+    "n_tasks": 12,
+    "rollouts_per_task": 4,
+    "total_rollouts": 48
+  },
+  "funnel": {
+    "total_rollouts": 48,
+    "v1_pass": 18,
+    "v1_pass_rate": 0.375,
+    "v2_pass": 15,
+    "v2_pass_rate": 0.3125,
+    "v1_pass_caught_by_v2": 3,
+    "v1_pass_caught_by_v2_ids": [
+      "seed_002_r3",
+      "seed_010_r0",
+      "seed_010_r3"
+    ],
+    "v1_pass_caught_by_v2_reasons": {
+      "SAFETY_STOCK_VIOLATION": 3
+    },
+    "dedup_removed": 1,
+    "sft_kept": 14,
+    "dpo_pairs": 8,
+    "rejected_total": 33
+  },
+  "task_signal_breakdown": {
+    "tasks_at_least_one_pass_sft": 8,
+    "tasks_mixed_pass_and_fail_dpo_rl": 8,
+    "tasks_all_pass_zero_signal": 0,
+    "tasks_all_fail_zero_signal": 4,
+    "mixed_task_ratio": 0.6667
+  },
+  "failure_reason_counts_v2": {
+    "SUBOPTIMAL_ORDER_SET": 16,
+    "RUNTIME_ERROR": 11,
+    "SAFETY_STOCK_VIOLATION": 3,
+    "DID_NOT_FINISH": 3
+  },
+  "model_breakdown": {
+    "openai/gpt-oss-120b": {
+      "rollouts": 16,
+      "v1_pass": 7,
+      "v1_pass_rate": 0.4375,
+      "v2_pass": 5,
+      "v2_pass_rate": 0.3125,
+      "v1_pass_caught_by_v2": 2
+    },
+    "openai/gpt-oss-20b": {
+      "rollouts": 16,
+      "v1_pass": 2,
+      "v1_pass_rate": 0.125,
+      "v2_pass": 1,
+      "v2_pass_rate": 0.0625,
+      "v1_pass_caught_by_v2": 1
+    },
+    "qwen/qwen3.8-27b": {
+      "rollouts": 16,
+      "v1_pass": 9,
+      "v1_pass_rate": 0.5625,
+      "v2_pass": 9,
+      "v2_pass_rate": 0.5625,
+      "v1_pass_caught_by_v2": 0
+    }
+  },
+  "archetype_breakdown": {
+    "archetype_0": {
+      "rollouts": 12,
+      "v2_pass": 8,
+      "pass_rate": 0.6667
+    },
+    "archetype_1": {
+      "rollouts": 12,
+      "v2_pass": 3,
+      "pass_rate": 0.25
+    },
+    "archetype_2": {
+      "rollouts": 12,
+      "v2_pass": 2,
+      "pass_rate": 0.1667
+    },
+    "archetype_3": {
+      "rollouts": 12,
+      "v2_pass": 2,
+      "pass_rate": 0.1667
+    }
+  },
+  "usage": {
+    "avg_steps_per_rollout": 5.48,
+    "total_prompt_tokens": 372710,
+    "total_completion_tokens": 74558
+  },
+  "exported_file_counts": {
+    "dataset_sft.jsonl": 14,
+    "dataset_dpo.jsonl": 8,
+    "rejected_samples.jsonl": 33
+  },
+  "exported_counts_match_reverification": true
+}
